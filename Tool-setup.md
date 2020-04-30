@@ -1,1 +1,126 @@
-test
+# PRE-REQUISITES/NOTES
+
+* Openshift routers must be exposed with a public IP.
+* Openshift API endpoints must be reachable from where this tool is run. It can be either a public or a private address but it must be reachable.
+* Only user/password authentication is supported at present.
+* Ansible with Kubernetes modules.
+* The jq utility which is available in most Linux distributions or can be downloaded for any OS from the project’s page: https://stedolan.github.io/jq/download/ . The utility must be in the $PATH.
+* The bash shell.
+
+# INFRASTUCTURE INFORMATION
+
+# SETUP OF THE TOOL
+
+1. Download the package, ie: gslb-tool-<release date>.tar.gz
+
+2. Unpack it: 
+
+`tar zxvf gslb-tool-<release date>.tar.gz`
+
+3. Change working directory to the gslb-tool’s created directory: 
+
+`cd gslb-tools-<release date>`
+
+4. For convenience, add gslb-tool's working directory in the $PATH shell variable:
+
+`export PATH=$PATH:$PWD`
+
+5. Edit the file vars/setup.yaml. The deployment settings.
+
+The next variables apply to all Openshift clusters.
+
+    #
+    # DNS name configuration settings.
+    #
+    # BASE_DOMAIN: is the part of the part of the DNS domain name that is not delegated 
+    #              to F5 CloudServices DNS LB. 
+    #
+    #              For example: mycompany.com
+    #
+    # GSLB_ZONE:   is the name prefixed to BASE_DOMAIN that is delegated 
+    #              to F5 CloudServices DNS LB (not required for testing). 
+    #
+    #              Using "gslb" will create the zone gslb.f5bddemos.io in F5 CloudServices.
+    #
+    GSLB_ZONE: gslb
+    BASE_DOMAIN: f5bddemos.io
+    #
+    # If we have a route in our clusters named "www.mycompany.com/shop" gslb-tool will create:
+    #
+    # - A DNS record named www.gslb.mycompany.com returning the public IP addreses of the Openshift routers
+    #   where we want the route to be exposed.
+    # - A health check using www.mycompany.com in the Host field and "/shop" as the path.
+     
+    # At present it is only supported either "https" or "http" routes but not both types simultaneously. 
+    # Set this according to your requirements.
+    ROUTES_TYPE: "https"
+
+The next variables are dictionaries that define the topology of the deployments. The following topologies are supported.
+
+* Several Openshift deployments with a single router per deployment. This is the most typical scenario.
+* Single Openshift deployment with several routers per deployment with or without route sharding.
+* Any combination of the above. For example: deployment A may have one router, deployment B may have two routers with route sharding and deployment C could have 3 routers without route sharding.
+
+A given Openshift/K8s deployment might have one or more routers, and we will assign a different name for each (dRouter for short). 
+
+Topology variables are indexed by these dRouter names. These topology variables are:
+
+* apiEndpoint: contains the URL of the apiEndpoint of each dRouter. Deployments with several routers will have the same URL for different dRouters.
+
+* publicAddress: contains the public IP address (host names should not be used) that is exposing each dRouter to the Internet. This will be load balanced by the F5 Cloud Services DNS LB. This IP is unique for each dRouter.
+
+An example using a typical scenario is shown next:
+
+    apiEndpoint:
+      onprem: "https://10.105.250.10:8443"
+      aws1: "https://80.243.23.45:8443"
+      aws2: "https://75.12.250.28:8443"
+ 
+    publicAddress:
+      onprem: 1.0.0.1
+      aws1: 2.0.0.1
+      aws2: 3.0.0.1
+
+For more elaborated examples, see the last section of this page.
+
+6. Edit the file vars/credentials.yaml and fill the following variables.
+
+    
+    Openshift/K8s user and password. One dictionary entry for each dRouter.
+    k8s_user: 
+      onprem: user1
+      aws1: user2
+      aws2: user3
+    k8s_pass:
+      onprem: password1
+      aws1: password2
+      aws2: password3
+     
+    User and password for the F5 CloudServices account.
+    F5AAS_USER:
+    F5AAS_PASS:
+
+
+
+# SETUP VALIDATION
+
+To verify that the configuration files are properly setup, run the gslb-tool-init. This will also verify that all the necessary dependencies are in place. 
+
+`gslb-tool-verify`
+
+If all checks succeed you will see a similar message to the next one at the end of the command run.
+
+`>>> gslb-tool: All checks have succeeded. The tool is ready to be used.`
+
+ 
+# CONFIGURATION EXAMPLES
+
+See next a list of configuration example:
+
+* AWS configuration example
+
+
+
+
+
+
