@@ -24,7 +24,7 @@ GSLB tool doesn't require any special installation and doesn't modify your Opens
 You can perform as many *project-* operations as desired and commit them at once into CloudServices. The commands that operate on CloudServices or related have the prefix *gslb-* on their name:
 
 * **gslb-commit**: publishes into F5 Cloud Services the GSLB configuration stored in the source of truth.
-* **gslb-rollback**: sets in the source of truth the configuration prior to the last commit. Needs that **gslb-commit** is run afterwards make effective the rollback.
+* **gslb-rollback**: sets in the source of truth the configuration prior to the last commit. Needs that **gslb-commit** is run afterwards to make effective the rollback.
 
 
 
