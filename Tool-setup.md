@@ -55,7 +55,7 @@ The next variables apply to all Openshift clusters.
     # Set this according to your requirements.
     ROUTES_TYPE: "https"
 
-The next variables are dictionaries that define the topology of the deployments. The following topologies are supported.
+The variables apiEndpoint and publicAddress are dictionaries that define the topology of the deployments. The following topologies are supported.
 
 * Several Openshift deployments with a single router per deployment. This is the most typical scenario.
 * Single Openshift deployment with several routers per deployment with or without route sharding.
@@ -63,7 +63,7 @@ The next variables are dictionaries that define the topology of the deployments.
 
 A given Openshift/K8s deployment might have one or more routers, and we will assign a different name for each (dRouter for short). 
 
-Topology variables are indexed by these dRouter names. These topology variables are:
+These opology variables are indexed by these dRouter names:
 
 * apiEndpoint: contains the URL of the apiEndpoint of each dRouter. Deployments with several routers will have the same URL for different dRouters.
 
@@ -73,34 +73,35 @@ An example using a typical scenario is shown next:
 
     apiEndpoint:
       onprem: "https://10.105.250.10:8443"
-      aws1: "https://80.243.23.45:8443"
-      aws2: "https://75.12.250.28:8443"
+      cloud1: "https://80.243.23.45:8443"
+      cloud2: "https://75.12.250.28:8443"
  
     publicAddress:
       onprem: 1.0.0.1
-      aws1: 2.0.0.1
-      aws2: 3.0.0.1
+      cloud1: 2.0.0.1
+      cloud2: 3.0.0.1
 
 For more elaborated examples, see the last section of this page.
 
 6. Edit the file vars/credentials.yaml and fill the following variables.
 
-    
-    Openshift/K8s user and password. One dictionary entry for each dRouter.
+The next variables apply to all Openshift clusters.
+
+    #
+    # Openshift/K8s user and password. One dictionary entry for each dRouter.
+    #
     k8s_user: 
       onprem: user1
-      aws1: user2
-      aws2: user3
+      cloud1: user2
+      cloud2: user3
     k8s_pass:
       onprem: password1
-      aws1: password2
-      aws2: password3
+      cloud1: password2
+      cloud2: password3
      
-    User and password for the F5 CloudServices account.
-    F5AAS_USER:
-    F5AAS_PASS:
-
-
+    # User and password for the F5 CloudServices account.
+    F5AAS_USER: user@f5.com
+    F5AAS_PASS: password
 
 # SETUP VALIDATION
 
