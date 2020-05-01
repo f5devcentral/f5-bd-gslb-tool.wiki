@@ -118,7 +118,7 @@ If all checks succeed you will see a similar message to the next one at the end 
 
 See next a list of configuration example:
 
-* AWS configuration example
+* [AWS configuration example](https://github.com/f5devcentral/f5-bd-gslb-tool/wiki/Configuration-example:-AWS)
 
 
 
