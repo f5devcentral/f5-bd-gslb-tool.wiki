@@ -75,7 +75,7 @@ All these commands have the prefix project-* In their names.
 
 Note that none of the commands modify the deployments. These commands retrieve information from the Openshift/K8s deployments and manipulate a locally stored file which contains the desired state of the GSLB configuration.
 
-* project-retrieve
+* **project-retrieve**
 
 This command retrieves all the routes of the given project/namespace and the specified dRouter storing this information in the gslbState.desired.yaml file.
 
@@ -88,7 +88,7 @@ By default the retrieved routes will get a GSLB ratio of 100. This can be change
     project-retrieve <project> <dRouter>
 
  
-* project-populate
+* **project-populate**
 
 This command populates (copies) in the gslbState.desired.yaml file the previously retrieved routes of a given project/dRouter (src dRouter) into another dRouter (dest dRouter).
 
@@ -103,7 +103,7 @@ Usage considerations. This command useful when we want to copy the routes from a
     project-populate.sh <project> <source dRouter> <dest dRouter>
 
 
-* project-evacuate
+* **project-evacuate**
 
 This command the evacuates (removes) from GSLB all the routes being hosted in the given project/namespace and dRouter.
 
@@ -112,7 +112,7 @@ This command the evacuates (removes) from GSLB all the routes being hosted in th
     project-evacuate.sh <project> <dRouter>
 
 
-* project-ratios
+* **project-ratios**
 
 This command sets the GSLB ratio for each dRouter for a given project/namespace.
 
@@ -127,7 +127,7 @@ Note that it is mandatory to specify ratios for all dRouters defined in gslbStat
  
 All these commands have the prefix gslb-* In their names.
 
-* gslb-commit
+* **gslb-commit**
 
 This command pushes the current, locally stored gslbState.desired.yaml into F5 Cloud Services. It publishes the whole content not just the last modifications.
 
@@ -141,7 +141,7 @@ Either it succeeds completely or doesn’t update the GSLB configuration in Clou
     (no parameters required)
 
 
-* gslb-rollback
+* **gslb-rollback**
 
 This command restores the gslbState.desired.yaml file using the file gslbState.current.yaml without commiting this configuration into F5 Cloud Services.
 Note that in the case gslbState.desired.yaml has failed, it is not required to commit gslbState.current.yaml given that F5 Cloud Services publishing mechanism operates with an all or nothing paradigm.
@@ -153,7 +153,7 @@ Note that in the case gslbState.desired.yaml has failed, it is not required to c
     (no parameters required)
 
 
-* gslb-tool-verify
+* **gslb-tool-verify**
 
 This command is typically only used at setup time but it can be at any time to verify that the setup Ok.
 
@@ -163,7 +163,7 @@ This command is typically only used at setup time but it can be at any time to v
     
     (no parameters required)
 
-* gslb-remove
+* **gslb-remove**
 
 This command is a utility useful for testing. It wipes out all the GSLB configuration from F5 Cloud Services.
 
@@ -175,7 +175,7 @@ TODO: implement more granularity and only delete the given GSLB_DOMAIN or (maybe
     
     (no parameters required)
 
-* gslb-prepare
+* **gslb-prepare**
 
 This command is meant to be used for developing the tool. It implements the first steps of gslb-commit: It creates the JSON file that would be uploaded into F5 Cloud Services without actually submitting it.
 
