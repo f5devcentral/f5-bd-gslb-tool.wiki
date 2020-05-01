@@ -55,19 +55,17 @@ The next variables apply to all Openshift clusters.
     # Set this according to your requirements.
     ROUTES_TYPE: "https"
 
-The variables apiEndpoint and publicAddress are dictionaries that define the topology of the deployments. The following topologies are supported.
+The variables **apiEndpoint** and **publicAddress** are dictionaries that define the topology of the deployments. The following topologies are supported.
 
 * Several Openshift deployments with a single router per deployment. This is the most typical scenario.
 * Single Openshift deployment with several routers per deployment with or without route sharding.
 * Any combination of the above. For example: deployment A may have one router, deployment B may have two routers with route sharding and deployment C could have 3 routers without route sharding.
 
-A given Openshift/K8s deployment might have one or more routers, and we will assign a different name for each (dRouter for short). 
+Each deployment router public address will have a name (might match or not Openshift's router name), named **dRouter** for short. These topology variables are indexed by the **dRouter** names:
 
-These opology variables are indexed by these dRouter names:
+* **apiEndpoint**: contains the URL of the apiEndpoint of each dRouter. Deployments with several routers will have the same URL for different dRouters.
 
-* apiEndpoint: contains the URL of the apiEndpoint of each dRouter. Deployments with several routers will have the same URL for different dRouters.
-
-* publicAddress: contains the public IP address (host names should not be used) that is exposing each dRouter to the Internet. This will be load balanced by the F5 Cloud Services DNS LB. This IP is unique for each dRouter.
+* **publicAddress**: contains the public IP address (host names should not be used) that is exposing each dRouter to the Internet. This will be load balanced by the F5 Cloud Services DNS LB. This IP is unique for each dRouter.
 
 An example using a typical scenario is shown next:
 
