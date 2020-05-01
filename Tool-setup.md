@@ -1,4 +1,4 @@
-# PRE-REQUISITES/NOTES
+# PRE-REQUISITES
 
 * Openshift routers must be exposed with a public IP.
 * Openshift API endpoints must be reachable from where this tool is run. It can be either a public or a private address but it must be reachable.
