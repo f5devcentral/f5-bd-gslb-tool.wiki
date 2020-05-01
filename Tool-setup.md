@@ -7,8 +7,6 @@
 * The jq utility which is available in most Linux distributions or can be downloaded for any OS from the project’s page: https://stedolan.github.io/jq/download/ . The utility must be in the $PATH.
 * The bash shell.
 
-# INFRASTUCTURE INFORMATION
-
 # SETUP OF THE TOOL
 
 1. Download the package, ie: gslb-tool-<release date>.tar.gz
@@ -60,6 +58,10 @@ The variables **apiEndpoint** and **publicAddress** are dictionaries that define
 * Several Openshift deployments with a single router per deployment. This is the most typical scenario.
 * Single Openshift deployment with several routers per deployment with or without route sharding.
 * Any combination of the above. For example: deployment A may have one router, deployment B may have two routers with route sharding and deployment C could have 3 routers without route sharding.
+
+The next picture shows some topology possibilities:
+
+![Topology possibilities](https://raw.githubusercontent.com/f5devcentral/f5-bd-gslb-tool/master/diagrams/Diagram%20Topology%20possibilities.png)
 
 Each deployment router public address will have a name (might match or not Openshift's router name), named **dRouter** for short. These topology variables are indexed by the **dRouter** names:
 
