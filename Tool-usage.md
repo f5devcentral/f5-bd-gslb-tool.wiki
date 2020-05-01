@@ -69,7 +69,7 @@ The next is a script of gslb-tool’s commands showing typical usage of these. D
 
 # COMMANDS DESCRIPTION
 
-## Commands that interact with the Openshift/K8s deployments. 
+## Commands that interact with the Openshift/K8s deployments. 
 
 All these commands have the prefix project-* In their names.
 
@@ -123,7 +123,7 @@ Note that it is mandatory to specify ratios for all dRouters defined in gslbStat
     project-ratios <project> '{"dRouter1": "ratio1", "dRouter2": "ratio2", ... }'
 
 
-## Commands that interact with F5 Cloud Services DNS LB (GSLB).  
+## Commands that interact with F5 Cloud Services DNS LB (GSLB).  
  
 All these commands have the prefix gslb-* In their names.
 
