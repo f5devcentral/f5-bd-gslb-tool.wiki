@@ -1,4 +1,4 @@
-Welcome to the **F5 CloudServices's GSLB tool** wiki!
+Welcome to the **GSLB tool** wiki!
 
 The documentation is organized as follows:
 
