@@ -30,5 +30,25 @@ The overall DNS setup can be seen in the next diagram:
 
 ![Overall DNS setup](https://raw.githubusercontent.com/f5devcentral/f5-bd-gslb-tool/master/diagrams/Diagram%20overall%20DNS%20setup.png)
 
-# INFRASTRUCTURE LOAD BALANCERS
+# INFRASTRUCTURE LOAD BALANCERS (two Tier arrangement)
+
+By default, when deploying Openshift it instantiates it's own router and when using any of the supported public Clouds it also deploys a frontend L4 load balancer, thus creating a two-layer load balancer arrangement:
+
+![Default 2-Tier Openshift LB arrangement](https://raw.githubusercontent.com/f5devcentral/f5-bd-gslb-tool/master/diagrams/Diagram%20default%20LB%20arrangement.png)
+
+F5 BIG-IP can also be used as external/infrastructure L4 load balancer but it is more profitable to use F5 BIG-IP in a single-tier arrangement which simplifies the overall deployment. This is described next.
+
+## AWS
+
+In the case of AWS, by default the first layer of Load Balancing is implemented by ELB of type Classic. This type of Load Balancer has the drawback that doesn’t provide static IP addresses. It is recommended to migrate from ELB Classic to ELB Network type. Otherwise if there is an AWS reconfiguration or failure the cluster will not be reachable because the public IP addresses have changed.
+
+For the configuration of gslb-tool for AWS, please see the [AWS Configuration example page](https://github.com/f5devcentral/f5-bd-gslb-tool/wiki/Configuration-example---AWS).
+
+# SIMPLIFIED LOAD BALANCER SETUP WITH F5 BIG-IP
+
+Openshift allows to use other routers replacing the default router. When using F5 BIG-IP it is possible to have a single tier of load balancers where the F5 is exposed directly to the Internet and also performs L7 routing including SSL off-loading.
+
+A BIG-IP in Openshift not just eliminates the two-tier arrangement but eliminates further layers and latencies by implementing, WAF, Anti-DoS, IP intelligence or any other feature implemented by BIG-IP. This overall setup is shown in the next figure.
+
+![BIG-IP arrangement in Openshift](https://raw.githubusercontent.com/f5devcentral/f5-bd-gslb-tool/master/diagrams/Diagram%20BIG-IP%20LB%20arrangement.png)
 
