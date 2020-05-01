@@ -103,7 +103,7 @@ The next variables apply to all Openshift clusters.
     F5AAS_USER: user@f5.com
     F5AAS_PASS: password
 
-# SETUP VALIDATION
+# SETUP VALIDATION
 
 To verify that the configuration files are properly setup, run the gslb-tool-init. This will also verify that all the necessary dependencies are in place. 
 
