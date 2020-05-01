@@ -7,7 +7,7 @@
 * The jq utility which is available in most Linux distributions or can be downloaded for any OS from the project’s page: https://stedolan.github.io/jq/download/ . The utility must be in the $PATH.
 * The bash shell.
 
-# SETUP OF THE TOOL
+# SETUP
 
 1. Download the package, ie: gslb-tool-<release date>.tar.gz
 
