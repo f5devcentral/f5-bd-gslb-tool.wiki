@@ -28,10 +28,10 @@ The next is a script of gslb-tool’s commands showing typical usage of these. D
     # Copy the routes from shop/onprem and assume these will also be in aws
     project-populate shop onprem aws1
 
-    #  At this point we have only operated on the gslbState.desired.yaml file.  
+    #  At this point we have only operated on the desired GSLB state.  
     #  At any time we can submit this configuration into F5 CloudServices with the gslb-commit command. 
 
-    # Publish the gslbState.desired.yaml file
+    # Publish the desired GSLB state
     gslb-commit
     
     # If succeeds, at this point the necessary DNS records will be setup and the GSLB’s health monitors will start 
@@ -77,9 +77,9 @@ Note that none of the commands modify the deployments. These commands retrieve i
 
 * **project-retrieve**
 
-This command retrieves all the routes of the given project/namespace and the specified dRouter storing this information in the gslbState.desired.yaml file.
+This command retrieves all the routes of the given project/namespace and the specified dRouter storing this information in the desired GSLB store.
 
-Before retrieving the routes, any previously existing route for that project/namespace in that dRouter stored in the gslbState.desired.yaml file.
+Before retrieving the routes, any previously existing route for that project/namespace in that dRouter stored in the desired GSLB store.
 
 By default the retrieved routes will get a GSLB ratio of 100. This can be changed with the project-ratio command.
 
@@ -90,11 +90,11 @@ By default the retrieved routes will get a GSLB ratio of 100. This can be change
  
 * **project-populate**
 
-This command populates (copies) in the gslbState.desired.yaml file the previously retrieved routes of a given project/dRouter (src dRouter) into another dRouter (dest dRouter).
+This command populates (copies) in the desired GSLB store the previously retrieved routes of a given project/dRouter (src dRouter) into another dRouter (dest dRouter).
 
 Before populating, all the routes of the given project are deleted from dest dRouter.
 
-Please note that the populated routes into gslbState.desired.yaml might or not exist in the destination dRouter.
+Please note that the populated routes into the desire GSLB strore might or not exist in the destination dRouter.
 
 Usage considerations. This command useful when we want to copy the routes from a known well-working dRouter, using this source dRouter as reference and copy them into a another (destination) dRouter which might or not be setup properly, having the appropiate routes. The healthchecks will validate the routes in the destination dRouter. With this operation we have the certainty that the new dRouter contains the same routes as the reference (source) dRouter.
 
@@ -116,7 +116,7 @@ This command the evacuates (removes) from GSLB all the routes being hosted in th
 
 This command sets the GSLB ratio for each dRouter for a given project/namespace.
 
-Note that it is mandatory to specify ratios for all dRouters defined in gslbState.desired.yaml.
+Note that it is mandatory to specify ratios for all dRouters defined in the desired GSLB store.
 
     Usage:
  
@@ -129,7 +129,7 @@ All these commands have the prefix gslb-* In their names.
 
 * **gslb-commit**
 
-This command pushes the current, locally stored gslbState.desired.yaml into F5 Cloud Services. It publishes the whole content not just the last modifications.
+This command pushes the desired GSLB state into F5 Cloud Services. It publishes the whole content not just the last modifications.
 
 Either it succeeds completely or doesn’t update the GSLB configuration in Cloud Services.
 
@@ -143,8 +143,9 @@ Either it succeeds completely or doesn’t update the GSLB configuration in Clou
 
 * **gslb-rollback**
 
-This command restores the gslbState.desired.yaml file using the file gslbState.current.yaml without commiting this configuration into F5 Cloud Services.
-Note that in the case gslbState.desired.yaml has failed, it is not required to commit gslbState.current.yaml given that F5 Cloud Services publishing mechanism operates with an all or nothing paradigm.
+This command restores the desired GSLB state using the previous state without committing this into F5 Cloud Services. To complete the rollback it is required to use the gslb-commit afterwards.
+
+Note that in the case that the publishing of the desired GSLB state fails, it is not required to use gslb-rollback because gslb-tool operates in an all or nothing way (atomic semantics).
 
     Usage:
     
