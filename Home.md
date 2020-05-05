@@ -2,7 +2,7 @@ Welcome to the **GSLB tool** wiki!
 
 The documentation is organized as follows:
 
-0. [**F5 CloudServices**] Get a F5 CloudServices account with DNS LB SaaS feature enabled.
+0. **F5 CloudServices**. Get a F5 CloudServices account with DNS LB SaaS feature enabled.
 1. [**Tool setup**](https://github.com/f5devcentral/f5-bd-gslb-tool/wiki/Tool-setup). The tool just requires to gather some details from your existing infrastructure.
 2. [**Tool usage**](https://github.com/f5devcentral/f5-bd-cloudservices-gslb-tool/wiki/Tool-usage). Overall operation, sample usage and description of the commands.
 3. [**Infrastucture setup**](https://github.com/f5devcentral/f5-bd-cloudservices-gslb-tool/wiki/Infrastucture-setup). Once you have tested the tool. How to setup your existing DNS to take advantage of GSLB.
