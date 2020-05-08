@@ -8,3 +8,5 @@ The documentation is organized as follows:
 3. [**Infrastucture setup**](https://github.com/f5devcentral/f5-bd-cloudservices-gslb-tool/wiki/Infrastucture-setup). Once you have tested the tool. How to setup your existing DNS to take advantage of F5 CloudServices' GSLB feature.
 
 Note that the order is intentional. You don't need to change your existing DNS configuration until you are confident in using this tool.
+
+The the above links you should be able to get a working setup. If you need additional details please see the "Additionl Info" in the pages 
