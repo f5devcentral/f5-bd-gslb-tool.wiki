@@ -9,4 +9,4 @@ The documentation is organized as follows:
 
 Note that the order is intentional. You don't need to change your existing DNS configuration until you are confident in using this tool.
 
-The the above links you should be able to get a working setup. If you need additional details please see the `Additional Info` pages in the `sidebaron the right`.
+The the above links you should be able to get a working setup. If you need additional details please see the **Additional Info** pages in the sidebar on the right.
