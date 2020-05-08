@@ -16,6 +16,6 @@ The next snip shows the vars/setup.yaml topology configuration of such deploymen
        aws1-az2: "13.29.30.17"
        aws1-az3: "13.14.35.34"
 
-**IMPORTANT NOTE: ** by default the Openshift installer creates Classic ELBs. These are not suitable for GSLB given that AWS doesn't guaranteed that the public addresses will be static. It is advised to use Network ELBs instead (at present using AWS' Classic to Network ELB migration tool doesn't work very well and requires manual tweaks).
+**IMPORTANT NOTE**:  by default the Openshift installer creates Classic ELBs. These are not suitable for GSLB given that AWS doesn't guaranteed that the public addresses will be static. It is advised to use Network ELBs instead (at present using AWS' Classic to Network ELB migration tool doesn't work very well and requires manual tweaks).
 
 
