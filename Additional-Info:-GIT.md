@@ -1,6 +1,8 @@
 # Overview
 
-GIT can be used as source of truth. To use git an additional steps need to be done at setup time. No additional commands need to be used afterwards since the required git commands to update the source of truth are embedded in the **gslb-** commands.
+GIT can be used as source of truth. gslb-tool automatically checks if git is in use by checking the existence of a vars/.git directory.
+
+To use git only an initial git repository configuration has to be done once. The **gslb-** commands automatically will issue the required git commands automatically.
 
 The following configuration files are stored in the source of truth:
 
@@ -14,11 +16,54 @@ Note: credentials are not stored in the GIT repository.
 
 # If you need to setup the GIT repository first time
 
-# If the GIT repository has been already setup
+This differs depending on the git server you are using. The next instructions are for a regular git/ssh server:
+
+* In the git server.
+
+1. Change to the directory where the repositories are located.
+
+2. Create a folder and initialize it in the GIT server, it is suggested to use the BASE_DOMAIN, in this example we will use f5bddemos.io:
+
+```
+    mkdir f5bddemos.io.git
+    cd f5bddemos.io.git
+    git init --bare
+```
+
+* In the host where gslb-tool is going to be run
+
+1. Change to the **vars** directory inside the base directory of the tool.
+2. Create initial files for the repository (skip this if you have already setup gslb-tool).
+
+```
+cp init/* .
+```
+
+3. Perform the initial commit.
+
+```
+git init
+git add *.yaml *.log
+git commit -m 'Initial commit with an not validated config'
+git remote add origin git@git-server:f5bddemos.io.git
+git push origin master
+
+```
+4. Every time that you update the file `setup.yaml` or `setup.gslb-tool-verify.yaml`
+
+Verify the configuration is valid with `gslb-tool-verify` and then commit the updated configuration with running the `gslb-tool-setup-update` command.
+
+# If the GIT repository has been already setup and contains a valid configuration.
 
 You just need to run the following command in gslb-tool's base directory:
 
-git clone user@git-server:repository-name.git vars
+    git clone user@git-server:repository-name.git vars
 
+Following the example above:
 
+    git clone user@git-server:f5bddemos.io.git vars
+
+# Additional information
+
+More detailed instructions can be found in the next link [https://git-scm.com/book/en/v2/Git-on-the-Server-Setting-Up-the-Server](https://git-scm.com/book/en/v2/Git-on-the-Server-Setting-Up-the-Server).
 
