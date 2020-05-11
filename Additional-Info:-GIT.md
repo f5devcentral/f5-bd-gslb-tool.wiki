@@ -47,7 +47,6 @@ git add *.yaml *.log
 git commit -m 'Initial commit with an not validated config'
 git remote add origin git@git-server:f5bddemos.io.git
 git push origin master
-
 ```
 4. Every time that you update the file `setup.yaml` or `setup.gslb-tool-verify.yaml`
 
