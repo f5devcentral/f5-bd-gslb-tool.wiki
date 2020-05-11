@@ -55,11 +55,7 @@ Verify the configuration is valid with `gslb-tool-verify` and then commit the up
 
 # If the GIT repository has been already setup and contains a valid configuration.
 
-You just need to run the following command in gslb-tool's base directory:
-
-    git clone user@git-server:repository-name.git vars
-
-Following the example above:
+Following the example above, just run the next command from gslb-tool's base config:
 
     git clone user@git-server:f5bddemos.io.git vars
 
