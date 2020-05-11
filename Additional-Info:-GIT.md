@@ -18,7 +18,7 @@ Note: credentials are not stored in the GIT repository.
 
 This differs depending on the git server you are using. The next instructions are for a regular git/ssh server:
 
-* In the git server.
+* In the git server:
 
 1. Change to the directory where the repositories are located.
 
@@ -30,7 +30,7 @@ This differs depending on the git server you are using. The next instructions ar
     git init --bare
 ```
 
-* In the host where gslb-tool is going to be run
+* In the host where gslb-tool is going to be run:
 
 1. Change to the **vars** directory inside the base directory of the tool.
 2. Create initial files for the repository (skip this if you have already setup gslb-tool).
