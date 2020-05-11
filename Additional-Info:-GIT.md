@@ -32,12 +32,12 @@ This differs depending on the git server you are using. The next instructions ar
 
 * In the host where gslb-tool is going to be run:
 
-1. Change to the **vars** directory inside the base directory of the tool.
-2. Create initial files for the repository (skip this if you have already setup gslb-tool).
+1. Create initial files for the repository (skip this if you have already setup gslb-tool).
 
 ```
-cp init/* .
+cp vars.init/* vars
 ```
+2. Change to the **vars** directory inside the base directory of the tool.
 
 3. Perform the initial commit.
 
