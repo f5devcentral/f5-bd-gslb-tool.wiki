@@ -7,7 +7,7 @@ To use git only an initial git repository configuration has to be done once. The
 The following configuration files are stored in the source of truth:
 
 * **vars/gslbState.current.yaml** --> the last published/committed state in F5 Cloud Services.
-* **vars/gslbState.desired.yaml** --> the yet to be published/committed state in F5 Cloud Services. This is file is the working file of the *project-* commands. 
+* **vars/gslbState.desired.yaml** --> the yet to be published/committed state in F5 Cloud Services. This is file is the working file of the **project-** commands. 
 * **vars/gslbState.log** --> A human readable log file of all **gslb-** commands.
 * **vars/setup.yaml** --> The main configuration file of gslb-tool.
 * **vars/setup.gslb-tool-verify.yaml** --> A configuration file specific to the gslb-tool-verify command.
