@@ -58,7 +58,7 @@ Following the example above, just run the next command from gslb-tool's base con
 
     git clone user@git-server:f5bddemos.io.git vars
 
-Verify the configuration is valid with the gslb-tool-verify command.
+Verify the configuration is valid with the `gslb-tool-verify` command. If you update the configuration besides verifying it with `gslb-tool-verify` you will have to commit the updated configuration by running the `gslb-tool-setup-update` command.
 
 # Additional information
 
