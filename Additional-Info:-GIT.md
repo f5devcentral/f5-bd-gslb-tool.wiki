@@ -58,6 +58,8 @@ Following the example above, just run the next command from gslb-tool's base con
 
     git clone user@git-server:f5bddemos.io.git vars
 
+Verify the configuration is valid with the gslb-tool-verify command.
+
 # Additional information
 
 More detailed instructions can be found in the next link [https://git-scm.com/book/en/v2/Git-on-the-Server-Setting-Up-the-Server](https://git-scm.com/book/en/v2/Git-on-the-Server-Setting-Up-the-Server).
