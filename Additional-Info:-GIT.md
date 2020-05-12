@@ -50,7 +50,7 @@ git push origin master
 ```
 4. Every time that you update the `setup.yaml`, `credentials.yaml` or `setup.gslb-tool-verify.yaml` files
 
-Verify the configuration is valid with `gslb-tool-verify` and then commit the updated configuration with running the `gslb-tool-setup-update` command.
+Verify the configuration is valid with `gslb-tool-verify` and then commit the updated configuration by running the `gslb-tool-setup-update` command.
 
 # If the GIT repository has been already setup and contains a valid configuration.
 
