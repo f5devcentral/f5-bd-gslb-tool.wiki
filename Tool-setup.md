@@ -112,13 +112,13 @@ To verify that the configuration files are properly setup, run the gslb-tool-ini
 If all checks succeed you will see a similar message to the next one at the end of the command run.
 
 ```
-echo ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-echo ">>> gslb-tool-verify: All checks have succeeded. The tool is ready to be used."
-echo ">>> gslb-tool-verify: Please use the gslb-tool-setup-update command to store&log the changes"
-echo ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>> gslb-tool-verify: All checks have succeeded. The tool is ready to be used.
+>>> gslb-tool-verify: Please use the gslb-tool-setup-update command to store&log the changes.
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 ```
 
-As suggested by the tool, it is adviced to use `gslb-tool-setup-update`, specially in the case of using a git, in order to store the new infrastructure configuration in the repository.
+As suggested by the tool, it is advised to use `gslb-tool-setup-update`. When using git, this will store the new infrastructure configuration `vars/setup.yaml` in the repository.
 
 
  
