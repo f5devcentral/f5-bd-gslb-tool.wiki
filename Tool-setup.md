@@ -111,14 +111,22 @@ To verify that the configuration files are properly setup, run the gslb-tool-ini
 
 If all checks succeed you will see a similar message to the next one at the end of the command run.
 
-`>>> gslb-tool: All checks have succeeded. The tool is ready to be used.`
+```
+echo ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+echo ">>> gslb-tool-verify: All checks have succeeded. The tool is ready to be used."
+echo ">>> gslb-tool-verify: Please use the gslb-tool-setup-update command to store&log the changes"
+echo ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+```
+
+As suggested by the tool, it is adviced to use `gslb-tool-setup-update`, specially in the case of using a git, in order to store the new infrastructure configuration in the repository.
+
 
  
 # CONFIGURATION EXAMPLES
 
 See next a list of configuration example:
 
-* [AWS configuration example](https://github.com/f5devcentral/f5-bd-gslb-tool/wiki/Configuration-example:-AWS)
+* [AWS configuration example](https://github.com/f5devcentral/f5-bd-gslb-tool/wiki/Additional-Info:-AWS-config)
 
 
 
