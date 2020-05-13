@@ -67,7 +67,7 @@ Each deployment router public address will have a name (might match or not Opens
 
 * **apiEndpoint**: contains the URL of the apiEndpoint of each dRouter. Deployments with several routers will have the same URL for different dRouters.
 
-* **publicAddress**: contains the public IP address (host names should not be used) that is exposing each dRouter to the Internet. This will be load balanced by the F5 Cloud Services DNS LB. This IP is unique for each dRouter.
+* **publicAddress**: contains the public IP addresses (host names should not be used) that is exposing each dRouter to the Internet. These will be load balanced by the F5 Cloud Services DNS LB. These IPs are unique for each dRouter. In the examples below each cluster has a single address and we use in all cases the same `default` identifier. 
 
 An example using a typical scenario is shown next:
 
@@ -77,9 +77,12 @@ An example using a typical scenario is shown next:
       cloud2: "https://75.12.250.28:8443"
  
     publicAddress:
-      onprem: 1.0.0.1
-      cloud1: 2.0.0.1
-      cloud2: 3.0.0.1
+      onprem: 
+        default: 1.0.0.1
+      cloud1: 
+        default: 2.0.0.1
+      cloud2: 
+        default: 3.0.0.1
 
 For more elaborated examples, see the last section of this page.
 
@@ -126,7 +129,7 @@ As suggested by the tool, it is advised to use `gslb-tool-setup-update`. When us
 
 See next a list of configuration example:
 
-* [AWS configuration example](https://github.com/f5devcentral/f5-bd-gslb-tool/wiki/Additional-Info:-AWS-config)
+* [AWS configuration example with Availability Zones](https://github.com/f5devcentral/f5-bd-gslb-tool/wiki/Additional-Info:-AWS-config)
 
 
 
