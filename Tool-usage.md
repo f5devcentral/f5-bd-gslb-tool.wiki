@@ -1,12 +1,12 @@
 # OVERVIEW
 
-The GSLB tool configures F5 Cloud Services DNS LB (GSLB) automatically by means of using F5 Cloud Services’s and Openshift/K8s declarative APIs. The operations are performed using a set of Ansible roles and playbooks wrapped in shell commands for convenience.
+**GSLB tool** configures F5 Cloud Services DNS LB (GSLB) automatically by means of using F5 Cloud Services’s and Openshift/K8s declarative APIs. The operations are performed using a set of Ansible roles and playbooks wrapped in shell commands for convenience.
 
-This tool never modifies the state of the Openshift/Kubernetes deployments, it just enquires them (read-only operations).
+This tool never modifies the state of the Openshift deployments, it just enquires the Openshift APIs (read-only operations).
 
-This tool operates with a project/namespace granularity, meaning that when using the project-* commands these operates with all the Routes declared for the given project/namespace in the given dRouter.
+This tool operates with a project/namespace granularity, meaning that when using the **project-*** commands these operates with all the Routes declared for the given project/namespace in the given dRouter.
 
-The project-* commands query the Openshift/K8s deployments and manipulate the source of truth where the desired state of all projects/namespaces and Openshift/K8s deployments which we want to publish into GSLB. We can perform as many operations as desired with the project-* commands without modifying the GSLB configuration. Once we are satisfied with the desired state, we will use the gslb-commit command to publish the desired state. 
+The **project-*** commands query the Openshift/K8s deployments and manipulate the source of truth where the desired state of all projects/namespaces and Openshift/K8s deployments which we want to publish into GSLB. We can perform as many operations as desired with the **project-*** commands without modifying the GSLB configuration. Once we are satisfied with the desired state, we will use the gslb-commit command to publish the desired state. 
 
 The gslb-commit command will perform all changes or will not perform any (atomic behavior) and after successful completition a copy of the previous state is saved to allow easy rollback operation if desired.
 
