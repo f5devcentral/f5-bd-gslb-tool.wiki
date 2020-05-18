@@ -32,11 +32,13 @@ The overall DNS setup can be seen in the next diagram:
 
 # INFRASTRUCTURE LOAD BALANCERS (two Tier arrangement)
 
+Please note that GSLB tool is not tied to any specific Openshfit Router implementation. GSLB tool can use either RedHat's default Router implementation, BIG-IP, any other implementation or a combination of these.
+
 By default, when deploying Openshift it instantiates it's own router and when using any of the supported public Clouds it also deploys a frontend L4 load balancer, thus creating a two-layer load balancer arrangement:
 
 ![Default 2-Tier Openshift LB arrangement](https://raw.githubusercontent.com/f5devcentral/f5-bd-gslb-tool/master/diagrams/Diagram%20default%20LB%20arrangement.png)
 
-F5 BIG-IP can also be used as external/infrastructure L4 load balancer but it is more profitable to use F5 BIG-IP in a single-tier arrangement which simplifies the overall deployment. This is described next.
+F5 BIG-IP can also be used as external/infrastructure L4 load balancer but it is more profitable to use F5 BIG-IP in a single-tier arrangement which simplifies the overall deployment. This is described below.
 
 ## AWS
 
