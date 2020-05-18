@@ -9,7 +9,7 @@
 
 # SETUP
 
-1. Download the package, ie: gslb-tool-<release date>.tar.gz
+1. [Download the package](https://github.com/f5devcentral/f5-bd-gslb-tool/tree/master/download), ie: gslb-tool-20200518.tar.gz
 
 2. Unpack it: 
 
