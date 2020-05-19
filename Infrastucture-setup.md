@@ -54,3 +54,4 @@ A BIG-IP in Openshift not just eliminates the two-tier arrangement but eliminate
 
 ![BIG-IP arrangement in Openshift](https://raw.githubusercontent.com/f5devcentral/f5-bd-gslb-tool/master/diagrams/Diagram%20BIG-IP%20LB%20arrangement.png)
 
+Note that although in the picture above only two public IPs are used, a single BIG-IP cluster can be setup in Active-Active mode, with one BIG-IP per Availability Azone (with up to 8 BIG-IPs per cluster).
