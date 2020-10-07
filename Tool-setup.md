@@ -49,11 +49,30 @@ The next variables apply to all Openshift clusters.
     #   where we want the route to be exposed.
     # - A health check using www.mycompany.com in the Host field and "/shop" as the path.
      
-    # At present it is only supported either "https" or "http" routes but not both types simultaneously. 
+    # THIS DOESN'T APPLY TO BIG-IP. 
+    # In the case of F5 Cloud Services. At present it is only supported either 
+    # "https" or "http" routes but not both types simulateneously.
     # Set this according to your requirements.
-    ROUTES_TYPE: "https"
+    #ROUTES_TYPE: "https"
+    #ROUTES_TYPE: "http"
 
-The variables **apiEndpoint** and **publicAddress** are dictionaries that define the topology of the deployments. The following topologies are supported.
+    # backend defines the GSLB implementation to use,
+    # this can be either "bigip" for BIG-IP DNS or "f5aas" for F5 Cloud Services DNS LB
+    # backend: f5aas
+    backend: bigip
+
+    # When using bigip backend we need to define the BIG-IP with the DNS module where we will push the config.
+    # Other BIG-IPs will be synchronized by belonging to the same synchronization group
+    BIGIP_HOST: 192.168.200.27
+
+
+    # The next variables are dictionaries that define the topology of the deployments.
+    #
+    # A given Openshift/K8s deployment might have one or more routers, and we will
+    # assign a diferent name for each (dRouter for short).
+    #
+    # Topology variables are indexed by these dRouter names.
+
 
 * Several Openshift deployments with a single router per deployment. This is the most typical scenario.
 * Single Openshift deployment with several routers per deployment with or without route sharding.
@@ -69,6 +88,8 @@ Each deployment router public address will have a name (might match or not Opens
 
 * **publicAddress**: contains the public IP addresses (host names should not be used) that is exposing each dRouter to the Internet. These will be load balanced by the F5 Cloud Services DNS LB. These IPs are unique for each dRouter. In the examples below each cluster has a single address and we use in all cases the same `default` identifier. 
 
+* **resourceType**: Contains the Kubernetes resource type from which to gather the L7 routes for each dRouter. At present these are: Openshift "Route" and Kubernetes "Ingress_v1beta1" for Ingress/v1beta1
+
 An example using a typical scenario is shown next:
 
     apiEndpoint:
@@ -83,6 +104,11 @@ An example using a typical scenario is shown next:
         default: 2.0.0.1
       cloud2: 
         default: 3.0.0.1
+
+    resourceType:
+      onprem: "Route"
+      cloud1: "Route"
+      cloud2: "Ingress_v1beta1"
 
 For more elaborated examples, see the last section of this page.
 
