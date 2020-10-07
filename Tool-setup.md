@@ -117,10 +117,10 @@ For more elaborated examples, see the last section of this page.
     k8s_pass:
       onprem: password1
       cloud2: password3
-
+    
     k8s_context:
       cloud1: cloud1-context
-     
+         
     # User and password for the F5 CloudServices or BIG-IP account, depending on the backend chosen.
     GSLB_USER: user@f5.com
     PASS_PASS: password
