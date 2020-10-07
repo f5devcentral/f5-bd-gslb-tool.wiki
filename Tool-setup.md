@@ -49,7 +49,7 @@ The next variables apply to all Openshift clusters.
     #   where we want the route to be exposed.
     # - A health check using www.mycompany.com in the Host field and "/shop" as the path.
      
-    # THIS DOESN'T APPLY TO BIG-IP. 
+    # ROUTES_TYPE DOESN'T APPLY TO BIG-IP.  
     # In the case of F5 Cloud Services. At present it is only supported either 
     # "https" or "http" routes but not both types simulateneously.
     # Set this according to your requirements.
@@ -65,24 +65,17 @@ The next variables apply to all Openshift clusters.
     # Other BIG-IPs will be synchronized by belonging to the same synchronization group
     BIGIP_HOST: 192.168.200.27
 
+The next variables define the topology of the deployments. GSLB Tool is quite flexible, it allows:
 
-    # The next variables are dictionaries that define the topology of the deployments.
-    #
-    # A given Openshift/K8s deployment might have one or more routers, and we will
-    # assign a diferent name for each (dRouter for short).
-    #
-    # Topology variables are indexed by these dRouter names.
-
-
-* Several Openshift deployments with a single router per deployment. This is the most typical scenario.
-* Single Openshift deployment with several routers per deployment with or without route sharding.
+* Several container deployments with a single L7 router per deployment. This is the most typical scenario.
+* Single container deployment with several L7 routers per deployment with or without route sharding.
 * Any combination of the above. For example: deployment A may have one router, deployment B may have two routers with route sharding and deployment C could have 3 routers without route sharding.
 
 The next picture shows some topology possibilities:
 
 ![Topology possibilities](https://raw.githubusercontent.com/f5devcentral/f5-bd-gslb-tool/master/diagrams/Diagram%20Topology%20possibilities.png)
 
-Each deployment router public address will have a name (might match or not Openshift's router name), named **dRouter** for short. These topology variables are indexed by the **dRouter** names:
+Each deployment L7 router's public address will have a name (might match or not Openshift's router/K8s ingress controller name), named **dRouter** for short. These topology variables are indexed by the **dRouter** names:
 
 * **apiEndpoint**: contains the URL of the apiEndpoint of each dRouter. Deployments with several routers will have the same URL for different dRouters.
 
@@ -114,23 +107,23 @@ For more elaborated examples, see the last section of this page.
 
 6. Edit the file vars/credentials.yaml and fill the following variables.
 
-The next variables apply to all Openshift clusters.
 
     #
-    # Openshift/K8s user and password. One dictionary entry for each dRouter.
+    # Openshift/K8s user and password or context. One dictionary entry for each dRouter.
     #
     k8s_user: 
       onprem: user1
-      cloud1: user2
       cloud2: user3
     k8s_pass:
       onprem: password1
-      cloud1: password2
       cloud2: password3
+
+    k8s_context:
+      cloud1: cloud1-context
      
-    # User and password for the F5 CloudServices account.
-    F5AAS_USER: user@f5.com
-    F5AAS_PASS: password
+    # User and password for the F5 CloudServices or BIG-IP account, depending on the backend chosen.
+    GSLB_USER: user@f5.com
+    PASS_PASS: password
 
 # SETUP VALIDATION
 
