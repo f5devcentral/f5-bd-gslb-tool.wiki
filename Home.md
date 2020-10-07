@@ -3,7 +3,7 @@ Welcome to the **GSLB tool** wiki!
 Pre-requisites:
 
 * Option A - [**F5 CloudServices**](https://portal.cloudservices.f5.com). Get an F5 CloudServices account with DNS LB SaaS enabled (GSLB).
-* Option B - **BIG-IP DNS** (preferred). Configure a GSLB sync group as usual and create the Data Centres.
+* Option B - **BIG-IP DNS** (preferred). Configure a GSLB sync group as usual and create the Data Centres. Install AS3 on the BIG-IPs.
 
 Use GSLB Tool's documentation following the next steps to get a functional setup:
 
