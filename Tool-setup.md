@@ -1,9 +1,9 @@
 # PRE-REQUISITES
 
-* Openshift routers must be exposed with a public IP.
-* Openshift API endpoints must be reachable from where this tool is run. It can be either a public or a private address but it must be reachable.
-* Only user/password authentication is supported at present.
-* Ansible with Kubernetes modules.
+* If using F5 Cloud Services as backend, Openshift routers/K8s Ingress controllers must be exposed with a public IP.
+* Openshift/Kubernetes API endpoints must be reachable from where this tool is run. It can be either a public or a private address but it must be reachable.
+* Two authentication methods are supported user/password and context.
+* Ansible with the Kubernetes modules.
 * The jq utility which is available in most Linux distributions or can be downloaded for any OS from the project’s page: https://stedolan.github.io/jq/download/ . The utility must be in the $PATH.
 * The bash shell.
 
