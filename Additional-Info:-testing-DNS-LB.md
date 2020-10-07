@@ -1,4 +1,4 @@
-Note: this page only shows the steps when using F5 Cloud Services. The steps for BIG-IP DNS are similar.
+**Note**: this page only shows the steps when using F5 Cloud Services. The steps for BIG-IP DNS are similar.
 
 Once you have committed your project into GSLB, the verification should contemplate the following steps:
 
