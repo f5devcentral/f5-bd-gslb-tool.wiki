@@ -1,3 +1,5 @@
+Note: this page only shows the steps when using F5 Cloud Services. The steps for BIG-IP DNS are similar.
+
 Once you have committed your project into GSLB, the verification should contemplate the following steps:
 
 * Verify that all the members of all the pools are in Green state. Also verify that the ratio is set to the expected value. See below a screenshot of an example.
