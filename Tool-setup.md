@@ -107,9 +107,7 @@ For more elaborated examples, see the last section of this page.
 
 6. Edit the file vars/credentials.yaml and fill the following variables.
 
-
-    
-    Openshift/K8s user and password or context. One dictionary entry for each dRouter.
+Openshift/K8s user and password or context. One dictionary entry for each dRouter.
     
     k8s_user: 
       onprem: user1
@@ -121,9 +119,10 @@ For more elaborated examples, see the last section of this page.
     k8s_context:
       cloud1: cloud1-context
          
-    User and password for the F5 CloudServices or BIG-IP account, depending on the backend chosen.
+User and password for the F5 CloudServices or BIG-IP account, depending on the backend chosen.
+
     GSLB_USER: user@f5.com
-    PASS_PASS: password
+    GSLB_PASS: password
 
 # SETUP VALIDATION
 
