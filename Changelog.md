@@ -6,6 +6,9 @@ Releases packaged in the downloads section
     - Added BIG-IP DNS backend support. This is the preferred backend because of it's maturity and better monitoring options.
     - Added Ingress support which allows to be used in Kubernetes. Each container cluster can be either Kubernetes or Openshift.
     - Added context authentication to K8s/OCP.
+- **gslb-tool-20201022.tar.gz** - Code cleanup and speedup updates, run #1
+    - Closes several RFEs. This version is significantly faster. Yet it is intended to do another optimization & cleanup code review. See RFE #11.
+
 
     
   
