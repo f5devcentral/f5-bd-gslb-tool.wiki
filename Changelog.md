@@ -1,6 +1,7 @@
 Releases packaged in the downloads section
 
-- **gslb-tool-20201022.tar.gz** - Code cleanup and speedup updates, run #1
+- **gslb-tool-20201022.tar.gz** DO NOT USE THIS IMAGE, IT HAS BEEN PACKAGE WRONGLY. WILL POST A NEW PACKAGE IN NEXT DAYS
+    - Code cleanup and speedup updates, run #1
     - Closes several RFEs. This version is significantly faster. Yet it is intended to do another optimization & cleanup code review. See RFE #11.
 
 - **gslb-tool-20201007.tar.gz** - New features update
