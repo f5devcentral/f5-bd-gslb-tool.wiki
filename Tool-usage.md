@@ -1,10 +1,10 @@
 # OVERVIEW
 
-**GSLB tool** configures F5 Cloud Services DNS LB (GSLB) automatically by means of using F5 Cloud Services’s and Openshift/K8s declarative APIs. The operations are performed using a set of Ansible roles and playbooks wrapped in shell commands for convenience.
+**GSLB tool** configures F5 BIG-IP DNS automatically by means of using AS3 and Openshift/K8s declarative APIs. The operations are performed using a set of Ansible roles and playbooks wrapped in shell commands for convenience.
 
 This tool never modifies the state of the Openshift deployments, it just enquires the Openshift APIs (read-only operations).
 
-This tool operates with a project/namespace granularity, meaning that when using the **project-*** commands these operates with all the Routes declared for the given project/namespace in the given dRouter.
+This tool operates with a project/namespace granularity, meaning that when using the **project-*** commands these operates with all the Routes declared for the given project/namespace in the given l7router.
 
 The **project-*** commands query the Openshift/K8s deployments and manipulate the source of truth where the desired state of all projects/namespaces and Openshift/K8s deployments which we want to publish into GSLB. We can perform as many operations as desired with the **project-*** commands without modifying the GSLB configuration. Once we are satisfied with the desired state, we will use the gslb-commit command to publish the desired state. 
 
@@ -29,7 +29,7 @@ The next is a script of gslb-tool’s commands showing typical usage of these. D
     project-populate shop onprem aws1
 
     #  At this point we have only operated on the desired GSLB state.  
-    #  At any time we can submit this configuration into F5 CloudServices with the gslb-commit command. 
+    #  At any time we can submit this configuration into the DNS backend (ie: BIG-IP DNS) with the gslb-commit command. 
 
     # Publish the desired GSLB state
     gslb-commit
@@ -123,15 +123,15 @@ Note that it is mandatory to specify ratios for all dRouters defined in the desi
     project-ratios <project> '{"dRouter1": "ratio1", "dRouter2": "ratio2", ... }'
 
 
-## Commands that interact with F5 Cloud Services DNS LB (GSLB).  
+## Commands that interact with the DNS backend (ie: F5 BIG-IP DNS).  
  
 All these commands have the prefix gslb-* In their names.
 
 * **gslb-commit**
 
-This command pushes the desired GSLB state into F5 Cloud Services. It publishes the whole content not just the last modifications.
+This command pushes the desired GSLB state into DNS backend. It publishes the whole content not just the last modifications.
 
-Either it succeeds completely or doesn’t update the GSLB configuration in Cloud Services.
+Either it succeeds completely or doesn’t update the GSLB configuration in the DNS backend.
 
 
     Usage:
@@ -143,7 +143,7 @@ Either it succeeds completely or doesn’t update the GSLB configuration in Clou
 
 * **gslb-rollback**
 
-This command restores the desired GSLB state using the previous state without committing this into F5 Cloud Services. To complete the rollback it is required to use the gslb-commit afterwards.
+This command restores the desired GSLB state using the previous state without committing this into the DNS backend. To complete the rollback it is required to use the gslb-commit afterwards.
 
 Note that in the case that the publishing of the desired GSLB state fails, it is not required to use gslb-rollback because gslb-tool operates in an all or nothing way (atomic semantics).
 
@@ -166,7 +166,7 @@ This command is typically only used at setup time but it can be at any time to v
 
 * **gslb-remove**
 
-This command is a utility useful for testing. It wipes out all the GSLB configuration from F5 Cloud Services.
+This command is a utility useful for testing. It wipes out all the GSLB configuration from the DNS backend.
 
 TODO: implement more granularity and only delete the given GSLB_DOMAIN or (maybe better) recommend to implement a single zone per account.
 
@@ -178,7 +178,7 @@ TODO: implement more granularity and only delete the given GSLB_DOMAIN or (maybe
 
 * **gslb-prepare**
 
-This command is meant to be used for developing the tool. It implements the first steps of gslb-commit: It creates the JSON file that would be uploaded into F5 Cloud Services without actually submitting it.
+This command is meant to be used for developing the tool. It implements the first steps of gslb-commit: It creates the configuration file that would be uploaded into the DNS backend without actually submitting it.
 
     Usage:
     
