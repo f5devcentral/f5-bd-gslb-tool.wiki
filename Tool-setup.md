@@ -1,6 +1,5 @@
 # PRE-REQUISITES
 
-* If using F5 Cloud Services as backend, Openshift routers/K8s Ingress controllers must be exposed with a public IP.
 * Openshift/Kubernetes API endpoints must be reachable from where this tool is run. It can be either a public or a private address but it must be reachable.
 * Two authentication methods are supported user/password and context.
 * Ansible with the Kubernetes modules.
@@ -31,14 +30,11 @@ The next variables apply to all Openshift clusters.
     # DNS name configuration settings.
     #
     # BASE_DOMAIN: is the part of the part of the DNS domain name that is not delegated 
-    #              to F5 CloudServices DNS LB. 
     #
-    #              For example: mycompany.com
+    #              For example: f5bddemos.io
     #
-    # GSLB_ZONE:   is the name prefixed to BASE_DOMAIN that is delegated 
-    #              to F5 CloudServices DNS LB (not required for testing). 
+    # GSLB_ZONE:   is the name prefixed to BASE_DOMAIN that is delegated
     #
-    #              Using "gslb" will create the zone gslb.f5bddemos.io in F5 CloudServices.
     #
     GSLB_ZONE: gslb
     BASE_DOMAIN: f5bddemos.io
@@ -48,17 +44,10 @@ The next variables apply to all Openshift clusters.
     # - A DNS record named www.gslb.mycompany.com returning the public IP addreses of the Openshift routers
     #   where we want the route to be exposed.
     # - A health check using www.mycompany.com in the Host field and "/shop" as the path.
-     
-    # ROUTES_TYPE DOESN'T APPLY TO BIG-IP.  
-    # In the case of F5 Cloud Services. At present it is only supported either 
-    # "https" or "http" routes but not both types simulateneously.
-    # Set this according to your requirements.
-    #ROUTES_TYPE: "https"
-    #ROUTES_TYPE: "http"
+    
 
     # backend defines the GSLB implementation to use,
-    # this can be either "bigip" for BIG-IP DNS or "f5aas" for F5 Cloud Services DNS LB
-    # backend: f5aas
+    # At present this can only be "bigip" wihch makes use of BIG-IP DNS. "f5aas" for using F5 Cloud Services DNS LB is no longer supported.
     backend: bigip
 
     # When using bigip backend we need to define the BIG-IP with the DNS module where we will push the config.
@@ -79,9 +68,9 @@ Each deployment L7 router's public address will have a name (might match or not 
 
 * **apiEndpoint**: contains the URL of the apiEndpoint of each dRouter. Deployments with several routers will have the same URL for different dRouters.
 
-* **publicAddress**: contains the public IP addresses (host names should not be used) that is exposing each dRouter to the Internet. These will be load balanced by the F5 Cloud Services DNS LB. These IPs are unique for each dRouter. In the examples below each cluster has a single address and we use in all cases the same `default` identifier. 
+* **publicAddress**: contains the public IP addresses (host names should not be used) that is exposing each l7router to the Internet. These IPs are unique for each l7router. In the examples below each cluster has a single address and we use in all cases the same `default` identifier. 
 
-* **resourceType**: Contains the Kubernetes resource type from which to gather the L7 routes for each dRouter. At present these are: Openshift "Route" and Kubernetes "Ingress_v1beta1" for Ingress/v1beta1
+* **resourceType**: Contains the Kubernetes resource type from which to gather the L7 routes for each l7router. At present these are: Openshift "Route" and Kubernetes "Ingress_v1beta1" for Ingress/v1beta1
 
 An example using a typical scenario is shown next:
 
@@ -119,9 +108,9 @@ Openshift/K8s user and password or context. One dictionary entry for each dRoute
     k8s_context:
       cloud1: cloud1-context
          
-User and password for the F5 CloudServices or BIG-IP account, depending on the backend chosen.
+User and password for the BIG-IP account:
 
-    GSLB_USER: user@f5.com
+    GSLB_USER: admin
     GSLB_PASS: password
 
 # SETUP VALIDATION
